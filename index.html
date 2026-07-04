@@ -1,0 +1,2557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أرشيف العباقرة — خطة الاستعداد الثلاثية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@500;600;700&family=Aref+Ruqaa:wght@400;700&family=Noto+Kufi+Arabic:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   أرشيف العباقرة — نظام التصميم
+   ============================================================ */
+
+:root {
+  /* الألوان */
+  --ink-deep:      #1B2A1F;   /* أخضر زيتوني غامق - الخلفية الأساسية */
+  --ink-deeper:    #142019;
+  --paper:         #F2EAD3;   /* ورق عتيق */
+  --paper-dim:     #E7DCBE;
+  --brass:         #C8932E;   /* نحاسي / برونزي - التمييز */
+  --brass-bright:  #E0AE4C;
+  --seal-red:      #8B3A2E;   /* أحمر طوبي/خاتم */
+  --seal-red-bright: #A8483A;
+  --moss:          #3D4F3A;   /* أخضر متوسط - حدود ثانوية */
+  --moss-light:    #56705A;
+
+  --priority-high: #8B3A2E;
+  --priority-mid:  #C8932E;
+  --priority-low:  #56705A;
+
+  /* الخطوط */
+  --font-display: 'Aref Ruqaa', 'Markazi Text', serif;
+  --font-heading: 'Markazi Text', serif;
+  --font-body: 'Noto Kufi Arabic', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-card: 3px;
+  --shadow-card: 0 2px 0 rgba(0,0,0,0.15), 0 8px 16px -8px rgba(0,0,0,0.4);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ink-deep);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass-bright);
+  outline-offset: 3px;
+}
+
+/* ============ نسيج الورق الخلفي ============ */
+.paper-texture {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(200,147,46,0.05), transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(139,58,46,0.06), transparent 40%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.05) 0px, rgba(0,0,0,0.05) 1px, transparent 1px, transparent 3px);
+  opacity: 0.6;
+}
+
+/* ============ الرأسية ============ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: linear-gradient(180deg, var(--ink-deep) 0%, var(--ink-deep) 85%, transparent);
+  border-bottom: 1px solid var(--moss);
+  padding-top: 18px;
+}
+
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 28px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand-stamp {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border: 2px solid var(--brass);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--brass-bright);
+  background: radial-gradient(circle, rgba(200,147,46,0.08), transparent 70%);
+  transform: rotate(-6deg);
+}
+
+.brand-text h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 32px;
+  margin: 0;
+  color: var(--paper);
+  letter-spacing: 0.5px;
+}
+
+.brand-text p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--moss-light);
+  letter-spacing: 0.3px;
+}
+
+.header-stats {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.stat-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 18px;
+  border: 1px solid var(--moss);
+  border-radius: var(--radius-card);
+  background: rgba(0,0,0,0.15);
+  min-width: 86px;
+}
+
+.stat-chip--accent {
+  border-color: var(--brass);
+  background: rgba(200,147,46,0.08);
+}
+
+.stat-num {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--brass-bright);
+}
+
+.stat-chip--accent .stat-num { color: var(--brass-bright); }
+
+.stat-label {
+  font-size: 11px;
+  color: var(--paper-dim);
+  opacity: 0.75;
+  margin-top: 2px;
+}
+
+/* ============ شريط الأسابيع ============ */
+.week-rail {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 28px 14px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+}
+
+.week-cell {
+  position: relative;
+  height: 30px;
+  border: 1px solid var(--moss);
+  border-radius: 2px;
+  background: rgba(0,0,0,0.2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--moss-light);
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  overflow: hidden;
+}
+
+.week-cell:hover {
+  border-color: var(--brass);
+  color: var(--brass-bright);
+  transform: translateY(-1px);
+}
+
+.week-cell.is-active {
+  border-color: var(--brass);
+  background: rgba(200,147,46,0.18);
+  color: var(--brass-bright);
+}
+
+.week-cell__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--moss-light);
+  opacity: 0.35;
+  transform-origin: right;
+  z-index: 0;
+}
+
+.week-cell span { position: relative; z-index: 1; }
+
+/* ============ التخطيط ============ */
+.layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 32px;
+  padding: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ============ الدرج الجانبي ============ */
+.drawer-rail {
+  position: sticky;
+  top: 168px;
+  align-self: start;
+  max-height: calc(100vh - 190px);
+  overflow-y: auto;
+  border-right: 2px solid var(--moss);
+  padding-right: 18px;
+}
+
+.drawer-rail__title {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--moss-light);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--moss);
+}
+
+.drawer-group {
+  margin-bottom: 22px;
+}
+
+.drawer-group__label {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  color: var(--brass-bright);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.drawer-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: right;
+  background: none;
+  border: none;
+  color: var(--paper-dim);
+  padding: 7px 8px;
+  border-radius: 2px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  transition: background 0.15s, color 0.15s, padding-right 0.15s;
+}
+
+.drawer-item:hover {
+  background: rgba(200,147,46,0.08);
+  color: var(--paper);
+}
+
+.drawer-item.is-active {
+  background: rgba(200,147,46,0.16);
+  color: var(--brass-bright);
+  border-right: 2px solid var(--brass);
+  padding-right: 14px;
+}
+
+.drawer-item__icon {
+  flex-shrink: 0;
+  width: 18px;
+  text-align: center;
+  opacity: 0.8;
+}
+
+.drawer-item__progress {
+  margin-right: auto;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--moss-light);
+}
+
+.drawer-item.is-complete .drawer-item__progress {
+  color: var(--brass-bright);
+}
+
+/* ============ المحتوى الرئيسي ============ */
+.content {
+  min-width: 0;
+}
+
+/* لوحة المقدمة */
+.intro-panel {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.intro-card, .legend-card {
+  background: rgba(0,0,0,0.18);
+  border: 1px solid var(--moss);
+  border-radius: var(--radius-card);
+  padding: 22px 24px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--brass-bright);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.intro-card h2 {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  margin: 0 0 10px;
+  color: var(--paper);
+}
+
+.intro-card p {
+  margin: 0 0 16px;
+  color: var(--paper-dim);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.intro-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: var(--font-body);
+  font-size: 13px;
+  padding: 9px 16px;
+  border-radius: 2px;
+  cursor: pointer;
+  border: 1px solid var(--moss);
+  background: transparent;
+  color: var(--paper-dim);
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  display: inline-block;
+}
+
+.btn--ghost:hover {
+  border-color: var(--brass);
+  color: var(--brass-bright);
+  background: rgba(200,147,46,0.06);
+}
+
+.btn--danger-ghost:hover {
+  border-color: var(--seal-red);
+  color: var(--seal-red-bright);
+  background: rgba(139,58,46,0.08);
+}
+
+.legend-card .eyebrow { margin-bottom: 10px; }
+
+.legend-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--paper-dim);
+}
+
+.priority-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.p-high { background: var(--priority-high); box-shadow: 0 0 6px rgba(139,58,46,0.6); }
+.p-mid { background: var(--priority-mid); box-shadow: 0 0 6px rgba(200,147,46,0.5); }
+.p-low { background: var(--priority-low); }
+
+/* ============ كتلة الدرج/المجال ============ */
+.domain-block {
+  margin-bottom: 44px;
+  scroll-margin-top: 190px;
+}
+
+.domain-block__header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 6px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--moss);
+}
+
+.domain-block__icon {
+  font-size: 26px;
+  color: var(--brass-bright);
+  font-family: var(--font-display);
+}
+
+.domain-block__title-wrap { flex: 1; min-width: 0; }
+
+.domain-block__title {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  color: var(--paper);
+  margin: 0;
+}
+
+.domain-block__subtitle {
+  font-size: 13px;
+  color: var(--moss-light);
+  margin: 2px 0 0;
+}
+
+.domain-block__meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--brass-bright);
+  white-space: nowrap;
+}
+
+.domain-progress-track {
+  height: 4px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 2px;
+  margin: 10px 0 22px;
+  overflow: hidden;
+}
+
+.domain-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--moss-light), var(--brass));
+  transition: width 0.4s ease;
+}
+
+/* ============ شبكة البطاقات ============ */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 18px;
+}
+
+/* ============ بطاقة الفهرسة ============ */
+.index-card {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink-deep);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 22px 20px 18px;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  min-height: 168px;
+}
+
+.index-card::before {
+  /* الخط الأحمر الأفقي لبطاقات المكتبة */
+  content: "";
+  position: absolute;
+  top: 38px;
+  right: 16px;
+  left: 16px;
+  height: 1px;
+  background: rgba(139,58,46,0.35);
+}
+
+.index-card::after {
+  /* ثقب التعليق */
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: 50%;
+  transform: translateX(50%);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink-deep);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.index-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 0 rgba(0,0,0,0.15), 0 14px 24px -10px rgba(0,0,0,0.5);
+}
+
+.index-card.is-done {
+  background: var(--paper-dim);
+}
+
+.index-card.is-done::before { background: rgba(61,79,58,0.3); }
+
+.index-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.index-card__priority {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.priority-badge--high { background: rgba(139,58,46,0.15); color: var(--seal-red); border: 1px solid rgba(139,58,46,0.4); }
+.priority-badge--mid { background: rgba(200,147,46,0.18); color: #8a6112; border: 1px solid rgba(200,147,46,0.45); }
+.priority-badge--low { background: rgba(61,79,58,0.15); color: var(--moss); border: 1px solid rgba(61,79,58,0.4); }
+
+.index-card__week {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(27,42,31,0.5);
+  white-space: nowrap;
+}
+
+.index-card__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.4;
+  margin: 0 0 8px;
+  color: var(--ink-deep);
+}
+
+.index-card__excerpt {
+  font-size: 12.5px;
+  color: rgba(27,42,31,0.7);
+  line-height: 1.7;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.index-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(27,42,31,0.2);
+}
+
+.index-card__tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.index-card__tag {
+  font-size: 10px;
+  color: var(--moss);
+  background: rgba(61,79,58,0.1);
+  padding: 2px 7px;
+  border-radius: 8px;
+}
+
+.seal-toggle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid rgba(139,58,46,0.4);
+  background: transparent;
+  color: rgba(139,58,46,0.6);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.seal-toggle:hover {
+  border-color: var(--seal-red);
+  background: rgba(139,58,46,0.08);
+}
+
+.seal-toggle.is-sealed {
+  background: var(--seal-red);
+  border-color: var(--seal-red);
+  color: var(--paper);
+  transform: rotate(-8deg);
+}
+
+/* ============ النافذة المنبثقة (تفصيل البطاقة) ============ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,15,11,0.78);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  backdrop-filter: blur(2px);
+}
+
+.modal-card {
+  background: var(--paper);
+  color: var(--ink-deep);
+  max-width: 560px;
+  width: 100%;
+  max-height: 84vh;
+  overflow-y: auto;
+  border-radius: 4px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+  position: relative;
+  padding: 32px 30px 28px;
+}
+
+.modal-card::before {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; left: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--seal-red), var(--brass));
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(27,42,31,0.3);
+  background: transparent;
+  font-size: 16px;
+  color: var(--ink-deep);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover { background: rgba(27,42,31,0.08); }
+
+.modal-card__priority-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  padding-left: 36px;
+}
+
+.modal-card__title {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 16px;
+  line-height: 1.4;
+}
+
+.modal-card__body {
+  font-size: 15px;
+  line-height: 1.9;
+  color: rgba(27,42,31,0.85);
+  margin-bottom: 20px;
+}
+
+.modal-card__tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.modal-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px dashed rgba(27,42,31,0.25);
+  padding-top: 18px;
+}
+
+.modal-seal-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid var(--seal-red);
+  color: var(--seal-red);
+  background: transparent;
+  padding: 10px 20px;
+  border-radius: 24px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modal-seal-btn:hover {
+  background: rgba(139,58,46,0.08);
+}
+
+.modal-seal-btn.is-sealed {
+  background: var(--seal-red);
+  color: var(--paper);
+}
+
+/* ============ تذييل الصفحة ============ */
+.site-footer {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 28px 50px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.site-footer p {
+  font-size: 12px;
+  color: var(--moss-light);
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ============ استجابة الموبايل ============ */
+@media (max-width: 880px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 18px;
+  }
+
+  .drawer-rail {
+    position: static;
+    max-height: none;
+    border-right: none;
+    border-bottom: 2px solid var(--moss);
+    padding-right: 0;
+    padding-bottom: 14px;
+    overflow-y: visible;
+  }
+
+  .drawer-group { margin-bottom: 14px; }
+
+  .header-inner { padding: 0 16px 14px; }
+  .brand-text h1 { font-size: 24px; }
+
+  .week-rail {
+    padding: 0 16px 14px;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: 28px;
+  }
+
+  .intro-panel { grid-template-columns: 1fr; }
+
+  .card-grid { grid-template-columns: 1fr; }
+
+  .header-stats { gap: 8px; }
+  .stat-chip { min-width: 70px; padding: 6px 12px; }
+}
+
+@media (max-width: 480px) {
+  .week-rail { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ============ تقليل الحركة ============ */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="paper-texture"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-stamp">ع</div>
+      <div class="brand-text">
+        <h1>أرشيف العباقرة</h1>
+        <p>خزانة الفهرسة المعرفية · خطة الاستعداد الثلاثية</p>
+      </div>
+    </div>
+    <div class="header-stats" id="headerStats">
+      <div class="stat-chip">
+        <span class="stat-num" id="statDone">0</span>
+        <span class="stat-label">ملف مُختوم</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-num" id="statTotal">0</span>
+        <span class="stat-label">إجمالي الملفات</span>
+      </div>
+      <div class="stat-chip stat-chip--accent">
+        <span class="stat-num" id="statPercent">٠٪</span>
+        <span class="stat-label">نسبة الإنجاز</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-rail" id="weekRail"></div>
+</header>
+
+<div class="layout">
+
+  <nav class="drawer-rail" id="drawerRail">
+    <div class="drawer-rail__title">الأدراج</div>
+    </nav>
+
+  <main class="content">
+
+    <section class="intro-panel" id="overviewPanel">
+      <div class="intro-card">
+        <span class="eyebrow">دليل الاستخدام</span>
+        <h2>كيف تُدار هذه الخزانة؟</h2>
+        <p>
+          كل مجال معرفي هو "درج" في الخزانة الجانبية. كل درج يحتوي على ملفات فرعية على شكل
+          بطاقات فهرسة — افتح البطاقة لتقرأ تفاصيلها وأمثلتها، واختم البطاقة (✓) فور إتمام
+          مذاكرتها وحفظها في ذهنك. شريط الأسابيع أعلى الصفحة يوزّع المجالات على
+          ١٢ أسبوعًا (ثلاثة أشهر) بحسب الأولوية وكثافة الأسئلة في الموسوعة.
+        </p>
+        <div class="intro-actions">
+          <button class="btn btn--ghost" id="exportBtn">تصدير تقدّمي (JSON)</button>
+          <label class="btn btn--ghost" for="importInput">استيراد تقدّم محفوظ</label>
+          <input type="file" id="importInput" accept="application/json" hidden>
+          <button class="btn btn--danger-ghost" id="resetBtn">تصفير الأختام</button>
+        </div>
+      </div>
+
+      <div class="legend-card">
+        <span class="eyebrow">مفتاح الأولوية</span>
+        <ul class="legend-list">
+          <li><span class="priority-dot p-high"></span> أولوية قصوى — كثافة أسئلة عالية جدًا</li>
+          <li><span class="priority-dot p-mid"></span> أولوية متوسطة — تتكرر بصورة منتظمة</li>
+          <li><span class="priority-dot p-low"></span> أولوية تكميلية — تُذاكر بعد الأساسيات</li>
+        </ul>
+      </div>
+    </section>
+
+    <div id="domainsContainer"></div>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <p>أرشيف العباقرة — أُعِدّ خصيصًا لخطة استعداد مدتها ١٢ أسبوعًا. تقدّمك يُحفظ في هذا المتصفح فقط، استخدم زر التصدير لأخذ نسخة احتياطية.</p>
+</footer>
+
+<script>
+/* ============================================================
+   بيانات خزانة العباقرة (تم إدراجها قبل منطق التشغيل لتجنب الأخطاء)
+   ============================================================ */
+
+const ARCHIVE_DATA = {
+  domains: [
+    {
+      id: "geo-mountains",
+      group: "الجغرافيا",
+      icon: "▲",
+      title: "الجبال والقمم",
+      subtitle: "أعلى القمم، البراكين، السلاسل الجبلية",
+      weekRange: [1, 1],
+      cards: [
+        {
+          title: "أعلى القمم في قارات العالم (السبع قمم)",
+          priority: "high",
+          week: 1,
+          body: "إيفرست في آسيا، كلمنجارو في إفريقيا، أكونكاجوا في أمريكا الجنوبية، دينالي (ماكينلي) في أمريكا الشمالية، إلبروس في أوروبا، فينسون في القارة القطبية الجنوبية، وكوسيوسكو في أستراليا.",
+          tags: ["قارات", "قمم"]
+        },
+        {
+          title: "أعلى 10 جبال في كل قارة على حدة",
+          priority: "mid",
+          week: 1,
+          body: "أعدّ ملفًا مستقلًا لكل قارة: إفريقيا، آسيا، أوروبا، أمريكا الشمالية، أمريكا الجنوبية، أستراليا. رتّب كل قائمة من الأعلى إلى الأدنى مع اسم الدولة التابعة لها كل قمة.",
+          tags: ["قوائم", "ترتيب"]
+        },
+        {
+          title: "أعلى قمة جبلية في كل دولة",
+          priority: "high",
+          week: 1,
+          body: "أمثلة: جبل توبقال في المغرب، جبل النبي شعيب في اليمن، جبل كيكس في المجر، جبل تشيريبو في كوستاريكا، جبل يامانتاو في روسيا. اربط كل قمة بدولتها مباشرة.",
+          tags: ["دول", "قمم"]
+        },
+        {
+          title: "أعلى القمم في السلاسل الجبلية الشهيرة",
+          priority: "mid",
+          week: 1,
+          body: "أعلى قمة في: جبال الألب، الأنديز، روكي، أطلس، الكاربات، سييرا ماسترا. هذا نمط سؤال شائع يربط القمة بالسلسلة لا بالدولة.",
+          tags: ["سلاسل جبلية"]
+        },
+        {
+          title: "البراكين والجبال البركانية",
+          priority: "mid",
+          week: 1,
+          body: "أعلى البراكين النشطة والخامدة، البراكين على الجزر، والبراكين التي تشكّل حدودًا بين دولتين. أمثلة: فيزوف، إتنا، كراكاتوا، مونا كيا، نيراجونجو في الكونغو، وبركان كوباهو بين تشيلي والأرجنتين.",
+          tags: ["براكين", "حدود"]
+        }
+      ]
+    },
+    {
+      id: "geo-rivers",
+      group: "الجغرافيا",
+      icon: "≋",
+      title: "الأنهار",
+      subtitle: "الأطول، المنابع، المصبات، الروافد، حدود الدول",
+      weekRange: [1, 2],
+      cards: [
+        {
+          title: "أطول 10 أنهار في العالم وفي كل قارة",
+          priority: "high",
+          week: 1,
+          body: "النيل، الأمازون، اليانغتسي، المسيسيبي، الدانوب، الراين، الفولجا. أعدّ قائمة عالمية، ثم قوائم فرعية لكل قارة بترتيب الطول.",
+          tags: ["قوائم", "ترتيب"]
+        },
+        {
+          title: "أنهار كل قارة على حدة",
+          priority: "mid",
+          week: 2,
+          body: "آسيا: السند، دجلة، الفرات، الجانج. أوروبا: السين، التايمز، الراين، جلوما. إفريقيا: الزمبيزي، السنغال، النيجر، الكونغو، أورانج. الأمريكتان: أورينوكو، بارانا، كولورادو.",
+          tags: ["قارات"]
+        },
+        {
+          title: "منابع ومصبات الأنهار الرئيسية",
+          priority: "high",
+          week: 2,
+          body: "أمثلة: نهر الفولجا يصبّ في بحر قزوين، نهر السنغال يصبّ في الأطلنطي، نهر دجلة ينبع من بحيرة هزار. هذا نمط أساسي ومتكرر جدًا — اربط كل نهر بمنبعه ومصبه معًا.",
+          tags: ["منابع", "مصبات"]
+        },
+        {
+          title: "الأنهار التي تمر بعواصم ومدن كبرى",
+          priority: "mid",
+          week: 2,
+          body: "نهر ليفي يمر بدبلن، نهر بردى يمر بدمشق، نهر السين يمر بباريس. اصنع جدولًا بعمودين: النهر ← المدينة.",
+          tags: ["مدن", "عواصم"]
+        },
+        {
+          title: "الأنهار التي تشكّل حدودًا طبيعية بين الدول",
+          priority: "high",
+          week: 2,
+          body: "نهر كومادوجو يوبي بين نيجيريا والنيجر، نهر السنغال، نهر الراين بين فرنسا وألمانيا. سؤال كلاسيكي يتكرر بصياغات مختلفة.",
+          tags: ["حدود"]
+        },
+        {
+          title: "روافد الأنهار الكبرى",
+          priority: "low",
+          week: 2,
+          body: "بنوي رافد للنيجر، الأوبانجي رافد للكونغو. ملف تكميلي بعد إتمام الأنهار الرئيسية.",
+          tags: ["روافد"]
+        }
+      ]
+    },
+    {
+      id: "geo-lakes",
+      group: "الجغرافيا",
+      icon: "○",
+      title: "البحيرات",
+      subtitle: "الأكبر، الأعمق، الحدودية، الصناعية والبركانية",
+      weekRange: [2, 2],
+      cards: [
+        {
+          title: "أكبر البحيرات في العالم حسب المساحة",
+          priority: "high",
+          week: 2,
+          body: "بحر قزوين، سوبيريور، فيكتوريا — وما يليها في الترتيب العالمي.",
+          tags: ["مساحة", "ترتيب"]
+        },
+        {
+          title: "أعمق بحيرات العالم والقارات",
+          priority: "high",
+          week: 2,
+          body: "بايكال الأعمق عالميًا، تنجانيقا الأعمق إفريقيًا، جريت سليف الأعمق في أمريكا الشمالية، ماتانو في جنوب شرق آسيا. اربط كل بحيرة بقارتها وترتيبها.",
+          tags: ["عمق"]
+        },
+        {
+          title: "البحيرات الحدودية",
+          priority: "mid",
+          week: 2,
+          body: "البحيرات الواقعة بين دولتين أو أكثر: تيتيكاكا بين بيرو وبوليفيا، فيكتوريا، نيوسيدل بين النمسا والمجر.",
+          tags: ["حدود"]
+        },
+        {
+          title: "أنواع البحيرات الخاصة",
+          priority: "mid",
+          week: 2,
+          body: "البحيرات الصناعية: ناصر، الحبانية، جاتون. البحيرات البركانية: توبا. البحيرات الجليدية الميتة. البحيرات المالحة: بحيرة فان في تركيا.",
+          tags: ["أنواع"]
+        }
+      ]
+    },
+    {
+      id: "geo-countries",
+      group: "الجغرافيا",
+      icon: "◇",
+      title: "الدول والعواصم والحدود",
+      subtitle: "الدول الحبيسة، خطوط الطول، أعلى/أخفض العواصم",
+      weekRange: [3, 3],
+      cards: [
+        {
+          title: "أعلى وأخفض العواصم والمدن عن سطح البحر",
+          priority: "mid",
+          week: 3,
+          body: "أعلى عاصمة: لاباز في بوليفيا، كيتو في الإكوادور. أخفض عاصمة: باكو في أذربيجان، أمستردام.",
+          tags: ["ارتفاع", "عواصم"]
+        },
+        {
+          title: "الدول الحبيسة (المغلقة) في كل قارة",
+          priority: "high",
+          week: 3,
+          body: "إفريقيا: تشاد، إي سواتيني، مالي. آسيا: كازاخستان، طاجيكستان. أمريكا الجنوبية: بوليفيا، باراغواي. وأوروبا — ملف منفصل لكل قارة لأن السؤال يتكرر بصيغة 'كم عدد الدول الحبيسة في...'.",
+          tags: ["دول حبيسة"]
+        },
+        {
+          title: "الحدود البرية: الأطول والأقصر",
+          priority: "mid",
+          week: 3,
+          body: "أطول حدود بين كندا وأمريكا، أقصر حدود برية في العالم، والدول التي تشترك في حدود مع أكبر عدد من الدول مثل الصين والكونغو الديمقراطية.",
+          tags: ["حدود"]
+        },
+        {
+          title: "خطوط الطول ودوائر العرض",
+          priority: "high",
+          week: 3,
+          body: "الدول التي يمر بها خط الاستواء، مدار السرطان، ومدار الجدي. مثال مهم: الصومال هي الدولة العربية الوحيدة على خط الاستواء، والدول الإفريقية الخمس على مدار الجدي.",
+          tags: ["خطوط طول", "دوائر عرض"]
+        }
+      ]
+    },
+    {
+      id: "geo-water",
+      group: "الجغرافيا",
+      icon: "≈",
+      title: "المضايق والخلجان والمحيطات",
+      subtitle: "ما تفصله أو تربطه المضايق، أعمق نقاط المحيطات",
+      weekRange: [3, 3],
+      cards: [
+        {
+          title: "قائمة مضايق العالم وما تربطه أو تفصله",
+          priority: "high",
+          week: 3,
+          body: "جبل طارق، البوسفور، الدردنيل، هرمز، ماجلان، دوفر، بيرنج، ماكاسار. لكل مضيق: حدّد المسطحين المائيين أو القارّتين/الدولتين التي يفصل أو يربط بينهما — هذا جوهر السؤال.",
+          tags: ["مضايق"]
+        },
+        {
+          title: "المحيطات والبحار وأعمق نقاطها",
+          priority: "mid",
+          week: 3,
+          body: "خندق ماريانا، خندق ألوتيان كأعمق نقاط، إضافة إلى البحار الهامشية والمغلقة والجزر التابعة لمحيطات أو بحار محددة.",
+          tags: ["محيطات", "أعماق"]
+        },
+        {
+          title: "الخلجان الكبرى وما تطل عليه من دول",
+          priority: "low",
+          week: 3,
+          body: "خليج سرت، خليج عدن، خليج المكسيك — حدّد الدول المُطلّة على كل خليج.",
+          tags: ["خلجان"]
+        }
+      ]
+    },
+    {
+      id: "geo-islands",
+      group: "الجغرافيا",
+      icon: "❖",
+      title: "الجزر وأشباه الجزر",
+      subtitle: "الأكبر مساحة، التبعية السياسية، أشباه الجزر",
+      weekRange: [3, 4],
+      cards: [
+        {
+          title: "أكبر 10 جزر في العالم مساحة",
+          priority: "high",
+          week: 3,
+          body: "جرينلاند، غينيا الجديدة، بورنيو، مدغشقر، بافن، سومطرة، هونشو — بالترتيب التنازلي حسب المساحة.",
+          tags: ["مساحة", "ترتيب"]
+        },
+        {
+          title: "تبعية الجزر السياسية",
+          priority: "high",
+          week: 4,
+          body: "جزر فارو تتبع الدنمارك، كورسيكا تتبع فرنسا، سردينيا وصقلية لإيطاليا، جزر الكناري ومينوركا ومايوركا لإسبانيا، ريونيون لفرنسا، جزر الأزور للبرتغال. نمط سؤال يتكرر باستمرار.",
+          tags: ["تبعية سياسية"]
+        },
+        {
+          title: "جزر الأرقام القياسية",
+          priority: "mid",
+          week: 4,
+          body: "أكبر جزيرة نهرية، أكبر جزيرة داخل بحيرة (مثل مانيتولين، أويكيربوري)، وأكثر الجزر كثافة سكانية مثل جاوة في إندونيسيا وجزيرة بروي.",
+          tags: ["أرقام قياسية"]
+        },
+        {
+          title: "أشباه الجزر الكبرى",
+          priority: "low",
+          week: 4,
+          body: "شبه الجزيرة العربية، ألاسكا، إيبريا، البلقان، الاسكندنافية — اعرف ترتيبها من الأكبر للأصغر.",
+          tags: ["أشباه جزر"]
+        }
+      ]
+    },
+    {
+      id: "geo-falls-caves-deserts",
+      group: "الجغرافيا",
+      icon: "▽",
+      title: "الشلالات والكهوف والصحاري",
+      subtitle: "الأعلى ارتفاعًا، الأطول والأعمق، الأكبر مساحة",
+      weekRange: [4, 4],
+      cards: [
+        {
+          title: "الشلالات حسب الارتفاع والعرض",
+          priority: "high",
+          week: 4,
+          body: "أنجل الأعلى عالميًا، توجيلا، فيكتوريا، إجوازو، نياجرا، جوج، موتارازي. ميّز بين الأعلى ارتفاعًا والأعرض — فالسؤال يفرّق بينهما.",
+          tags: ["شلالات"]
+        },
+        {
+          title: "الكهوف: الأطول والأعمق والأقدم",
+          priority: "mid",
+          week: 4,
+          body: "كهف مجلس الجن في عمان، كهف سون دونج في فيتنام (الأكبر عالميًا)، كهف أوردا في روسيا، كهف التميرا في إسبانيا.",
+          tags: ["كهوف"]
+        },
+        {
+          title: "أكبر الصحاري في العالم والقارات",
+          priority: "high",
+          week: 4,
+          body: "الصحراء الكبرى، جوبي، أتاكاما، باتاجونيا، ناميب (الأقدم عالميًا)، سونورا، سيلين، والربع الخالي.",
+          tags: ["صحاري"]
+        }
+      ]
+    },
+    {
+      id: "geo-misc",
+      group: "الجغرافيا",
+      icon: "✦",
+      title: "جغرافيا متفرقة ونادرة",
+      subtitle: "أرقام جينيس الجغرافية، المحميات، الحروف الأبجدية",
+      weekRange: [4, 4],
+      cards: [
+        {
+          title: "أرقام جينيس الجغرافية",
+          priority: "mid",
+          week: 4,
+          body: "أطول وأقصر ساحل، أعمق نقطة على اليابسة، أبعد نقطة عن مركز الأرض مثل جبل تشيمبورازو.",
+          tags: ["جينيس"]
+        },
+        {
+          title: "الحدائق الوطنية والمحميات",
+          priority: "low",
+          week: 4,
+          body: "سيرنجيتي بتنزانيا، ماساي مارا في كينيا، يلوستون في أمريكا، محمية كروجر بجنوب إفريقيا، ومحميات مصرية كجبل علبة ووادي الجمال.",
+          tags: ["محميات"]
+        },
+        {
+          title: "ملف الحروف الأبجدية الجغرافية",
+          priority: "low",
+          week: 4,
+          body: "العواصم التي تبدأ بحرف معيّن، الدول الإفريقية المنتهية بحرف معيّن، الدول المتساوية في عدد حروف اسمها بالعربية والإنجليزية. نمط سؤال 'إحصائي' لطيف يُستخدم للفصل بين المتسابقين.",
+          tags: ["حروف", "ألغاز"]
+        }
+      ]
+    },
+
+    /* ===================== التاريخ ===================== */
+    {
+      id: "hist-islamic",
+      group: "التاريخ",
+      icon: "☆",
+      title: "التاريخ الإسلامي والخلافات المتعاقبة",
+      subtitle: "الراشدون، الأمويون، العباسيون، الفاطميون، الأيوبيون، العثمانيون",
+      weekRange: [5, 6],
+      cards: [
+        {
+          title: "الخلفاء الراشدون: المعارك والقادة",
+          priority: "high",
+          week: 5,
+          body: "ترتيب الخلفاء ومدة حكمهم، ومعارك مثل اليمامة، الجسر، النمارق، ذات السلاسل، ذات الصواري، نهاوند، وحديقة الموت. قادة هذه المعارك: خالد بن الوليد (اليرموك، الولجة، الأنبار)، أبو عبيدة بن الجراح، وسعد بن أبي وقاص في القادسية.",
+          tags: ["الراشدون", "معارك"]
+        },
+        {
+          title: "الدولة الأموية",
+          priority: "high",
+          week: 5,
+          body: "معاوية بن أبي سفيان (نقل العاصمة لدمشق، نظام التوريث)، عبد الملك بن مروان (صك النقود وتعريب الدواوين)، مروان بن محمد (آخر خلفاء بني أمية بدمشق)، وحكام الأندلس كعبد الرحمن الناصر وهشام المعتد بالله. أحداث: معركة وادي لكة، معركة الخندق، ثورة التوابين.",
+          tags: ["الأمويون"]
+        },
+        {
+          title: "الدولة العباسية",
+          priority: "high",
+          week: 5,
+          body: "هارون الرشيد، المأمون (أول مرصد فلكي)، المدرسة النظامية، المعتصم (بناء سامراء)، المستعصم بالله (آخر خلفاء بغداد)، والوزراء: الفضل بن سهل ومؤيد الدين بن العلقمي.",
+          tags: ["العباسيون"]
+        },
+        {
+          title: "الدولة الفاطمية",
+          priority: "mid",
+          week: 5,
+          body: "المعز لدين الله، الحاكم بأمر الله (مقتل الوزير برجوان)، المستنصر بالله (أطول فترة حكم)، والعاضد (آخر الخلفاء الفاطميين).",
+          tags: ["الفاطميون"]
+        },
+        {
+          title: "الدولة الأيوبية والمملوكية",
+          priority: "high",
+          week: 6,
+          body: "صلاح الدين الأيوبي (حطين، تحرير القدس، استرداد يافا)، الملك الكامل، الظاهر بيبرس (عين جالوت، تحرير قيسارية)، قطز، المنصور قلاوون والناصر محمد بن قلاوون (مرج الصفر، حمص)، وطومان باي (الريدانية، الشنق على باب زويلة).",
+          tags: ["الأيوبيون", "المماليك"]
+        },
+        {
+          title: "الإمبراطورية العثمانية",
+          priority: "high",
+          week: 6,
+          body: "محمد الفاتح (فتح القسطنطينية)، سليم الأول (جالديران)، سليمان القانوني (أطول فترة حكم، موهاكس)، عبد الحميد الثاني، أحمد الثالث، مصطفى الأول، مراد الأول والثاني والرابع. معاهدات إنهاء حروبهم: سيفر، لوزان، بساروفيتش.",
+          tags: ["العثمانيون", "معاهدات"]
+        }
+      ]
+    },
+    {
+      id: "hist-egypt",
+      group: "التاريخ",
+      icon: "𓂀",
+      title: "التاريخ المصري",
+      subtitle: "الفرعونية، أسرة محمد علي، الحكومات، العصر المعاصر",
+      weekRange: [6, 7],
+      cards: [
+        {
+          title: "مصر الفرعونية",
+          priority: "high",
+          week: 6,
+          body: "مينا (موحد القطرين)، زوسر (هرم سقارة)، سنفرو (الهرم الأحمر)، أمنمحات الأول والثالث (سد اللاهون، قصر التيه)، سنوسرت الثاني والثالث (قناة سيزوستريس)، تحتمس الثالث (مجدو)، إخناتون، رمسيس الثاني والثالث، والملكات حتشبسوت ومريت نيت وكليوباترا.",
+          tags: ["فرعوني"]
+        },
+        {
+          title: "أسرة محمد علي (الأسرة العلوية)",
+          priority: "high",
+          week: 6,
+          body: "محمد علي باشا (مذبحة القلعة، مصنع الخرنفش، القناطر الخيرية)، إبراهيم باشا، عباس حلمي الأول والثاني (دنشواي)، محمد سعيد باشا (لائحة المعاشات)، الخديوي إسماعيل (قناة السويس، الأوبرا، المجالس النيابية، دار الكتب)، الخديوي توفيق (مذبحة الإسكندرية)، السلطان حسين كامل، الملك فؤاد الأول، والملك فاروق.",
+          tags: ["محمد علي", "العلوية"]
+        },
+        {
+          title: "رؤساء الوزارات والحكومات المصرية",
+          priority: "mid",
+          week: 7,
+          body: "نوبار باشا (أول رئيس نظارة)، مصطفى النحاس (إلغاء معاهدة 1936)، عبد الخالق ثروت، إسماعيل صدقي (دستور 1930)، محمد توفيق نسيم، علي ماهر باشا، وممدوح سالم (انتفاضة الخبز).",
+          tags: ["وزارات"]
+        },
+        {
+          title: "مصر المعاصرة: الرؤساء والحروب",
+          priority: "high",
+          week: 7,
+          body: "الرؤساء: محمد نجيب، جمال عبد الناصر، أنور السادات، حسني مبارك. الحروب: حرب فلسطين، العدوان الثلاثي، حرب الاستنزاف (لسان التمساح، رأس العش، رمانة، بالوظة)، وحرب أكتوبر 1973 (المزرعة الصينية، حصن بودابست).",
+          tags: ["رؤساء", "حروب"]
+        }
+      ]
+    },
+    {
+      id: "hist-american",
+      group: "التاريخ",
+      icon: "★",
+      title: "التاريخ الأمريكي",
+      subtitle: "الرؤساء، الحروب، الأحداث الكبرى",
+      weekRange: [7, 7],
+      cards: [
+        {
+          title: "الرؤساء الأمريكيون وإنجازاتهم",
+          priority: "high",
+          week: 7,
+          body: "جورج واشنطن (الأول، معركة برنستون)، جون آدامز، توماس جفرسون، أبراهام لينكولن (إلغاء العبودية)، ويليام هنري هاريسون (أقصر فترة حكم، توفي بمنصبه)، ثيودور روزفلت (أول رئيس ينال نوبل للسلام)، وودرو ويلسون، فرانكلين روزفلت، هاري ترومان، جون كينيدي، ريتشارد نيكسون (إلغاء التحويل الذهبي للدولار)، جيمي كارتر، رونالد ريجان، وبوش الأب.",
+          tags: ["رؤساء"]
+        },
+        {
+          title: "الأحداث والحروب الأمريكية الكبرى",
+          priority: "mid",
+          week: 7,
+          body: "حرب الاستقلال، الحرب الأهلية، الكساد الكبير، فضيحة ووترجيت، حركات الحقوق المدنية، وعمليات اغتيال الرؤساء (لينكولن، كينيدي، ماكنلي).",
+          tags: ["حروب", "أحداث"]
+        }
+      ]
+    },
+    {
+      id: "hist-european-world",
+      group: "التاريخ",
+      icon: "⚜",
+      title: "التاريخ الأوروبي والعالمي",
+      subtitle: "الملوك والأباطرة، الحربان العالميتان، المعاهدات، الثورات",
+      weekRange: [8, 8],
+      cards: [
+        {
+          title: "ملوك وأباطرة أوروبا",
+          priority: "high",
+          week: 8,
+          body: "فرنسا: لويس التاسع (أُسر في فارسكور)، لويس الخامس عشر، نابليون بونابرت (واترلو، أوسترليتز)، نابليون الثالث، شارل العاشر. بريطانيا: ريتشارد قلب الأسد، الملكة فيكتوريا، جورج الخامس والسادس، إدوارد الثامن. إيطاليا: موسوليني. ألمانيا: بسمارك وهتلر. روسيا/السوفييت: ألكسندر الثاني، بطرس الأكبر، لينين، ستالين، خروتشوف، جورباتشوف.",
+          tags: ["ملوك", "أباطرة"]
+        },
+        {
+          title: "الحربان العالميتان",
+          priority: "high",
+          week: 8,
+          body: "الأولى: معارك السوم، المارن، باشندل، فيمي ريدج، مونس، لييج، واستخدام الغازات السامة. الثانية: إنزال النورماندي وجدار الأطلنطي، كورسك، ستالينجراد، بيرل هاربر، القنبلتان الذريتان على هيروشيما وناجازاكي.",
+          tags: ["الحرب العالمية"]
+        },
+        {
+          title: "الحروب الأوروبية القديمة",
+          priority: "mid",
+          week: 8,
+          body: "حرب المائة عام، حرب الثلاثين عامًا (لوتسن)، حرب الثمانين عامًا، حرب السنوات السبع، حرب الوردتين، وحربا الاستقلال الإسبانية والهولندية.",
+          tags: ["حروب قديمة"]
+        },
+        {
+          title: "المعاهدات والاتفاقيات الدولية",
+          priority: "high",
+          week: 8,
+          body: "وستفاليا، أوتريخت، تورديسيلاس، قصر شيرين، باريس، فرساي، كامبيو فورميو، سيفر، لوزان، ريجا، وبساروفيتش. اربط كل معاهدة بالحرب أو النزاع الذي أنهته.",
+          tags: ["معاهدات"]
+        },
+        {
+          title: "الثورات والانقلابات الكبرى",
+          priority: "mid",
+          week: 8,
+          body: "الثورة الفرنسية (سقوط الباستيل)، الثورة البلشفية وحركة نارودنكي بروسيا، ثورة الملاكمين وحركة اللوتس الأبيض بالصين، ثورة القرنفل بالبرتغال، ثورة الزهور بجورجيا، والثورة المجيدة بإنجلترا.",
+          tags: ["ثورات"]
+        }
+      ]
+    },
+    {
+      id: "hist-asia-africa-latam",
+      group: "التاريخ",
+      icon: "✪",
+      title: "تاريخ آسيا وإفريقيا وأمريكا اللاتينية",
+      subtitle: "قادة التحرر، استقلال الدول العربية",
+      weekRange: [9, 9],
+      cards: [
+        {
+          title: "قادة التحرر والزعماء التاريخيون",
+          priority: "mid",
+          week: 9,
+          body: "أمريكا اللاتينية: سيمون بوليفار، سان مارتين، تشي جيفارا، فيدل كاسترو، هوجو تشافيز، أوغستو بينوشيه. إفريقيا: نيلسون مانديلا، جوليوس نيريري، ليوبولد سنجور، كوامي نيكروما، أحمد بن بلة. آسيا: المهاتما غاندي، هو تشي منه، ماو تسي تونج، سن يات سين.",
+          tags: ["زعماء", "تحرر"]
+        },
+        {
+          title: "تاريخ دول الخليج واستقلالها",
+          priority: "high",
+          week: 9,
+          body: "ملوك السعودية: عبد العزيز آل سعود (المؤسس)، الملك فيصل (حظر النفط). تأسيس الكويت والإمارات وعمان (دولة اليعاربة).",
+          tags: ["الخليج"]
+        },
+        {
+          title: "تاريخ الشام والعراق",
+          priority: "high",
+          week: 9,
+          body: "الأردن: عبد الله الأول والثاني. سوريا: شكري القوتلي، حسني الزعيم، حافظ الأسد. العراق: تأسيس الجمهورية، محمد نجيب الربيعي، عبد السلام عارف.",
+          tags: ["الشام", "العراق"]
+        },
+        {
+          title: "تاريخ المغرب العربي",
+          priority: "mid",
+          week: 9,
+          body: "المغرب: تأسيس دولة الأدارسة، معركة وادي المخازن، ثورة الملك والشعب. الجزائر: ثورة المليون شهيد، هواري بومدين، عبد العزيز بوتفليقة، أحمد بن بلة. تونس: الحبيب بورقيبة، محمد الأمين باي، تأسيس قرطاج.",
+          tags: ["المغرب العربي"]
+        }
+      ]
+    },
+
+    /* ===================== الأدب ===================== */
+    {
+      id: "lit-egyptian",
+      group: "الأدب",
+      icon: "✎",
+      title: "الأدب المصري",
+      subtitle: "روايات، مجموعات قصصية، ومقالات",
+      weekRange: [9, 10],
+      cards: [
+        {
+          title: "نجيب محفوظ",
+          priority: "high",
+          week: 9,
+          body: "روايات: قصر الشوق، القاهرة الجديدة، السراب، قلب الليل، ليالي ألف ليلة، الحب فوق هضبة الهرم. مجموعات قصصية: همس الجنون، دنيا الله، الفجر الكاذب، حكايات حارتنا. وكتاب المرايا، وتحت المظلة.",
+          tags: ["نجيب محفوظ"]
+        },
+        {
+          title: "إحسان عبد القدوس",
+          priority: "high",
+          week: 9,
+          body: "الوسادة الخالية، زوجة أحمد، بئر الحرمان، سيدة في خدمتك، يا عزيزي كلنا لصوص، أنف وثلاث عيون، أين عمري، بائع الحب، في بيتنا رجل، أنا حرة.",
+          tags: ["إحسان عبد القدوس"]
+        },
+        {
+          title: "طه حسين",
+          priority: "mid",
+          week: 9,
+          body: "على هامش السيرة، أحلام شهرزاد، شجرة البؤس، جنة الحيوان، الفتنة الكبرى، الحب الضائع، صوت أبي العلاء، الوعد الحق.",
+          tags: ["طه حسين"]
+        },
+        {
+          title: "عباس محمود العقاد",
+          priority: "mid",
+          week: 10,
+          body: "سلسلة العبقريات: عبقرية الصديق، عبقرية الإمام علي، عبقرية المسيح. كتب أخرى: عالم السدود والقيود، ساعات بين الكتب، مطالعات في الكتب والحياة. وديوان وهج الظهيرة.",
+          tags: ["العقاد", "العبقريات"]
+        },
+        {
+          title: "توفيق الحكيم",
+          priority: "mid",
+          week: 10,
+          body: "يا طالع الشجرة، الأيدي الناعمة، أهل الكهف، الرباط المقدس، عودة الروح، رحلة إلى الغد، بنك القلق.",
+          tags: ["توفيق الحكيم"]
+        },
+        {
+          title: "يوسف إدريس",
+          priority: "mid",
+          week: 10,
+          body: "مسرحيات: ملك القطن، الفرافير. روايات: البيضاء، العيب، النداهة، قصة حب، العسكري الأسود.",
+          tags: ["يوسف إدريس"]
+        },
+        {
+          title: "صنع الله إبراهيم وأحمد خالد توفيق",
+          priority: "low",
+          week: 10,
+          body: "صنع الله إبراهيم: أمريكانلي، نجمة أغسطس، يوميات الواحات، شرف، تلك الرائحة، 1970، برلين 69. أحمد خالد توفيق: سر الغرفة 207، شآبيب، قهوة باليورانيوم، لا مكان للملل، أسطورة رجل الثلوج، الآن نفتح الصندوق.",
+          tags: ["صنع الله إبراهيم", "أحمد خالد توفيق"]
+        },
+        {
+          title: "يحيى حقي وأديبات مصريات",
+          priority: "low",
+          week: 10,
+          body: "يحيى حقي: قنديل أم هاشم، صح النوم، سارق الكحل، البوسطجي، كناسة الدكان. أديبات: رضوى عاشور (ثلاثية غرناطة)، لطيفة الزيات (الباب المفتوح)، ريم بسيوني (أولاد الناس).",
+          tags: ["يحيى حقي", "أديبات"]
+        },
+        {
+          title: "كتّاب آخرون مهمون",
+          priority: "low",
+          week: 10,
+          body: "خيري شلبي (الوتد، موت عباءة، سارق الفرح)، يوسف زيدان (النبطي، عزازيل، محال)، بهاء طاهر (خالتي صفية والدير، واحة الغروب)، علاء الأسواني (عمارة يعقوبيان، نادي السيارات)، يحيى الطاهر عبد الله (الطوق والأسورة).",
+          tags: ["كتاب متنوعون"]
+        }
+      ]
+    },
+    {
+      id: "lit-arabic",
+      group: "الأدب",
+      icon: "✒",
+      title: "الأدب العربي",
+      subtitle: "الروايات والدواوين حسب جنسية الكاتب",
+      weekRange: [10, 10],
+      cards: [
+        {
+          title: "لبنان",
+          priority: "high",
+          week: 10,
+          body: "جبران خليل جبران (الأرواح المتمردة، أرباب الأرض، العواصف، المجنون، النبي)، أمين معلوف (ليون الإفريقي، حدائق النور)، إلياس خوري (باب الشمس).",
+          tags: ["لبنان"]
+        },
+        {
+          title: "سوريا",
+          priority: "mid",
+          week: 10,
+          body: "غادة السمان (كوابيس بيروت، القمر المربع، سهرة تنكرية للموتى)، حنا مينا (بقايا صور)، محمد الماغوط (حزن في ضوء القمر، مسرحية المهرج).",
+          tags: ["سوريا"]
+        },
+        {
+          title: "الجزائر",
+          priority: "mid",
+          week: 10,
+          body: "أحلام مستغانمي (عليك اللهفة، ذاكرة الجسد، أكاذيب سمكة)، واسيني الأعرج (طوق الياسمين، ليالي إيزيس كوبيا، سوناتا لأشباح القدس).",
+          tags: ["الجزائر"]
+        },
+        {
+          title: "فلسطين",
+          priority: "high",
+          week: 10,
+          body: "غسان كنفاني (أرض البرتقال الحزين، مسرحية القبعة والنبي)، محمود درويش (لماذا تركت الحصان وحيدًا، عاشق من فلسطين).",
+          tags: ["فلسطين"]
+        },
+        {
+          title: "السودان وليبيا والكويت",
+          priority: "low",
+          week: 10,
+          body: "السودان: الطيب صالح (موسم الهجرة إلى الشمال)، حمور زيادة (الكونج، شوق الدرويش)، أمير تاج السر (صائد اليرقات). ليبيا: إبراهيم الكوني (السحرة، المجوس)، أحمد الفقيه. الكويت: سعود السنعوسي (ساق البامبو).",
+          tags: ["السودان", "ليبيا", "الكويت"]
+        }
+      ]
+    },
+    {
+      id: "lit-world",
+      group: "الأدب",
+      icon: "🌐",
+      title: "الأدب العالمي",
+      subtitle: "روايات ومسرحيات مترجمة حسب الجنسية",
+      weekRange: [11, 11],
+      cards: [
+        {
+          title: "الأدب الروسي",
+          priority: "high",
+          week: 11,
+          body: "دوستويفسكي (الإخوة كارامازوف، الجريمة والعقاب، مذكرات قبو، المساكين، الليالي البيضاء)، تولستوي (الحاج مراد، حكايات شعبية)، تشيخوف (الخال فانيا، السيدة صاحبة الكلب).",
+          tags: ["روسيا"]
+        },
+        {
+          title: "الأدب الفرنسي",
+          priority: "high",
+          week: 11,
+          body: "فيكتور هوجو (الرجل الذي يضحك، عمال البحر، أحدب نوتردام)، ألبير كامو (الغريب، الطاعون، أسطورة سيزيف)، جول فيرن (حول العالم في 80 يوم)، موليير (طرطوف، عدو البشر).",
+          tags: ["فرنسا"]
+        },
+        {
+          title: "الأدب الإنجليزي والأمريكي",
+          priority: "high",
+          week: 11,
+          body: "شكسبير (الملك لير، تاجر البندقية، عطيل)، تشارلز ديكنز (ترنيمة عيد الميلاد، أوليفر تويست)، إرنست همنجواي (الشيخ والبحر)، مارك توين (الأمير والفقير)، جورج أورويل (مزرعة الحيوان)، أجاثا كريستي (مصيدة الفئران).",
+          tags: ["إنجلترا", "أمريكا"]
+        },
+        {
+          title: "الأدب اللاتيني والإسباني",
+          priority: "mid",
+          week: 11,
+          body: "جابرييل جارسيا ماركيز (مائة عام من العزلة، الحب في زمن الكوليرا)، باولو كويلو (الخيميائي، ألف)، إيزابيل الليندي (مدينة البهائم، ابنة الحظ).",
+          tags: ["أمريكا اللاتينية"]
+        },
+        {
+          title: "الأدب الألماني والنمساوي",
+          priority: "low",
+          week: 11,
+          body: "يوهان جوته (فاوست، آلام فرتر)، توماس مان (الموت في البندقية، الجبل السحري).",
+          tags: ["ألمانيا"]
+        }
+      ]
+    },
+    {
+      id: "lit-poetry",
+      group: "الأدب",
+      icon: "؞",
+      title: "الشعر والشعراء",
+      subtitle: "العصور المختلفة، الألقاب، الدواوين، العامية",
+      weekRange: [11, 11],
+      cards: [
+        {
+          title: "العصر الجاهلي والأموي",
+          priority: "mid",
+          week: 11,
+          body: "امرؤ القيس الملقب 'الملك الضليل' وقائل 'اليوم خمر وغدًا أمر'، وعنترة بن شداد ومعنى اسمه 'الذباب الأزرق'.",
+          tags: ["جاهلي"]
+        },
+        {
+          title: "العصر العباسي",
+          priority: "high",
+          week: 11,
+          body: "المتنبي، أبو العلاء المعري الملقب 'رهين المحبسين' ومؤلف 'اللزوميات'، أبو فراس الحمداني الملقب 'فارس السيف والقلم'.",
+          tags: ["عباسي"]
+        },
+        {
+          title: "شعراء الفصحى الحديث",
+          priority: "high",
+          week: 11,
+          body: "أحمد شوقي (أسواق الذهب، عذراء الهند)، حافظ إبراهيم (مصر تتحدث عن نفسها)، محمود سامي البارودي (رائد مدرسة الإحياء والبعث)، نزار قباني (بلقيس)، أمل دنقل (قصيدة سبارتاكوس الأخيرة).",
+          tags: ["حديث"]
+        },
+        {
+          title: "شعر العامية المصرية",
+          priority: "mid",
+          week: 11,
+          body: "أحمد فؤاد نجم الملقب 'الفاجومي' (جيفارا مات)، صلاح جاهين (على اسم مصر، تراب دخان)، عبد الرحمن الأبنودي (جوابات حراجي القط)، فؤاد حداد الملقب 'مسحراتي الشعر العربي'.",
+          tags: ["عامية"]
+        }
+      ]
+    },
+    {
+      id: "lit-characters",
+      group: "الأدب",
+      icon: "☻",
+      title: "أبطال وشخصيات الروايات",
+      subtitle: "أسماء الشخصيات الرئيسية داخل الأعمال",
+      weekRange: [11, 11],
+      cards: [
+        {
+          title: "شخصيات روائية رئيسية",
+          priority: "mid",
+          week: 11,
+          body: "سعيد مهران في 'اللص والكلاب' لنجيب محفوظ. زكي الدسوقي في 'عمارة يعقوبيان' لعلاء الأسواني. فؤادة في 'شيء من الخوف' لثروت أباظة. جان فالجان في 'البؤساء' لفيكتور هوجو. إبراهيم حمدي في 'في بيتنا رجل' لإحسان عبد القدوس.",
+          tags: ["شخصيات"]
+        }
+      ]
+    },
+    {
+      id: "lit-awards",
+      group: "الأدب",
+      icon: "🏆",
+      title: "الجوائز الأدبية",
+      subtitle: "نوبل، البوكر العربية، وجوائز متفرقة",
+      weekRange: [11, 11],
+      cards: [
+        {
+          title: "جائزة نوبل في الأدب",
+          priority: "high",
+          week: 11,
+          body: "أصغر فائز: روديارد كيبلينج. رئيس وزراء فاز بها: ونستون تشرشل. الأديب الروسي الذي أُجبر على رفضها: بوريس باسترناك. المصري والعربي الوحيد: نجيب محفوظ.",
+          tags: ["نوبل"]
+        },
+        {
+          title: "جائزة البوكر العربية وجوائز أخرى",
+          priority: "mid",
+          week: 11,
+          body: "البوكر العربية: يوسف زيدان عن 'عزازيل'، بهاء طاهر عن 'واحة الغروب'. جائزة لوتس الدولية: يوسف السباعي. جائزة غوته: أدونيس (أول عربي).",
+          tags: ["البوكر", "جوائز"]
+        }
+      ]
+    },
+
+    /* ===================== العلوم ===================== */
+    {
+      id: "sci-chemistry",
+      group: "العلوم",
+      icon: "⚗",
+      title: "الكيمياء",
+      subtitle: "الرموز، الأعداد الذرية، الصيغ الكيميائية",
+      weekRange: [5, 12],
+      cards: [
+        {
+          title: "الرموز الكيميائية للعناصر",
+          priority: "high",
+          week: 5,
+          body: "السكانديوم (Sc)، الزنك (Zn)، الفيرميوم (Fm)، النيون (Ne)، اليورانيوم (U)، الكروم (Cr)، البلاتينيوم (Pt)، الأستاتين (At)، الجيرمانيوم (Ge)، الزينون (Xe). احفظ الجدول الدوري كاملاً مع الرموز.",
+          tags: ["جدول دوري", "رموز"]
+        },
+        {
+          title: "الأعداد الذرية للعناصر",
+          priority: "high",
+          week: 5,
+          body: "ليفرموريوم (116)، البلوتينيوم (94)، اليود (53)، الفاناديوم (23)، الكبريت (16)، الليثيوم (3)، الكروم (24)، البوتاسيوم (19)، الموليبدنوم (42)، البالاديوم (46)، السيزيوم (55)، البروم (35).",
+          tags: ["أعداد ذرية"]
+        },
+        {
+          title: "الصيغ الكيميائية للمركبات",
+          priority: "mid",
+          week: 12,
+          body: "هيدريد البيريليوم (BeH2)، الكوارتز (SiO2)، بروميد الباريوم (BaBr2)، الأوزون (O3)، الفلوريت (CaF2)، كلورات البوتاسيوم (KClO3)، كرومات الباريوم (BaCrO4)، الجالينا (PbS).",
+          tags: ["صيغ"]
+        },
+        {
+          title: "معلومات ومصطلحات كيميائية متفرقة",
+          priority: "low",
+          week: 12,
+          body: "علم الكيمياء سُمي قديمًا 'صنعة جابر'. البولونيوم نسبة لبولندا، البوريوم نسبة لنيلز بور. الهيليوم الأقل عددًا ذريًا ودرجة غليان بين الغازات الخاملة. الأكسجين الأكثر شيوعًا بالقشرة الأرضية يليه السيليكون.",
+          tags: ["مصطلحات"]
+        }
+      ]
+    },
+    {
+      id: "sci-anatomy",
+      group: "العلوم",
+      icon: "⚕",
+      title: "علم الأحياء والتشريح",
+      subtitle: "الأجهزة، الأعضاء، الغدد، الهرمونات",
+      weekRange: [6, 12],
+      cards: [
+        {
+          title: "تشريح الأعضاء والأجهزة",
+          priority: "high",
+          week: 6,
+          body: "قرن أمون وفص الجزيرة في المخ. الجسم الهدبي والخلايا المخروطية وقناة شليم في العين. أنبولة فاتر بالجهاز الهضمي. ألياف بوركينجي بالقلب. محفظة بومان بالكلية. غضروف الهلالة بالركبة.",
+          tags: ["تشريح"]
+        },
+        {
+          title: "الجهاز العصبي",
+          priority: "mid",
+          week: 6,
+          body: "أطول عصب في الجسم: العصب الوركي. أقصر الأعصاب الحسية: العصب الشمي.",
+          tags: ["جهاز عصبي"]
+        },
+        {
+          title: "الغدد والهرمونات والإنزيمات",
+          priority: "high",
+          week: 12,
+          body: "الغدة النخامية (سيدة الغدد الصماء) تفرز الأوكسيتوسين والدوبامين. الغدة الدرقية تفرز الباراثرمون وتحتوي معظم اليود بالجسم. الكظرية تفرز الكورتيزول. البنكرياس يفرز الأنسولين من جزر لانجرهانز والجلوكاجون من خلايا ألفا. الأدرينالين يسمى هرمون 'الكر والفر'.",
+          tags: ["غدد", "هرمونات"]
+        },
+        {
+          title: "عظام وغضاريف الجسم",
+          priority: "low",
+          week: 12,
+          body: "أثقل فقرات العمود الفقري: القطنية. عدد الفقرات العجزية: 5. أقوى الغضاريف في جسم الإنسان: الغضاريف الليفية.",
+          tags: ["عظام"]
+        }
+      ]
+    },
+    {
+      id: "sci-medicine",
+      group: "العلوم",
+      icon: "✚",
+      title: "الطب البشري",
+      subtitle: "المتلازمات، الفوبيا، الاكتشافات الطبية",
+      weekRange: [12, 12],
+      cards: [
+        {
+          title: "المتلازمات والأمراض وعضو الإصابة",
+          priority: "high",
+          week: 12,
+          body: "الكبد: متلازمة بود تشياري، متلازمة جيلبرت، فيروس HDV. الكلى: متلازمة البورت. الغدة الكظرية: متلازمة كوشينج. الجهاز الهضمي: مرض كرون، مالوري فايس. الجلد: مرض السماك. الأذن: مرض منيير. الدماغ: كروتزفيلد جاكوب.",
+          tags: ["متلازمات"]
+        },
+        {
+          title: "نقص الفيتامينات",
+          priority: "mid",
+          week: 12,
+          body: "البلاجيرا تنتج عن نقص فيتامين ب3. نقص فيتامين D يؤدي لتأخر ظهور الأسنان.",
+          tags: ["فيتامينات"]
+        },
+        {
+          title: "أنواع الخوف المرضي (الفوبيا)",
+          priority: "mid",
+          week: 12,
+          body: "Pyrophobia خوف من النار، Aquaphobia من الماء، Claustrophobia من الأماكن المغلقة، Numerophobia من الأرقام، Thalassophobia من البحر، Cynophobia من الكلاب، Panphobia من كل شيء، Heliophobia من الشمس.",
+          tags: ["فوبيا"]
+        },
+        {
+          title: "الاكتشافات والعمليات الجراحية",
+          priority: "mid",
+          week: 12,
+          body: "أبو القاسم الزهراوي أول من استأصل الغدة الدرقية. جوزيف موراي أول عملية نقل كلى بين توأمين (1954). محمد غنيم أول جراحة زراعة كلى بالشرق الأوسط. ألكسندر فليمنج اكتشف البنسلين.",
+          tags: ["اكتشافات طبية"]
+        }
+      ]
+    },
+    {
+      id: "sci-physics",
+      group: "العلوم",
+      icon: "⚛",
+      title: "الفيزياء",
+      subtitle: "القوانين، الوحدات، العلماء",
+      weekRange: [12, 12],
+      cards: [
+        {
+          title: "الاكتشافات الفيزيائية",
+          priority: "mid",
+          week: 12,
+          body: "فيلهلم رونتجن اكتشف أشعة إكس. إرنست رذرفورد اكتشف أشعة ألفا والبروتون. أرشميدس صاحب قانون الطفو.",
+          tags: ["اكتشافات"]
+        },
+        {
+          title: "وحدات القياس والأجهزة",
+          priority: "mid",
+          week: 12,
+          body: "شدة الضوء: كانديلا، لوكس، لومن. كمية المادة: المول. فرق الجهد: الفولت. شدة التيار: الأمبير. الأودوميتر يقيس المسافة. الأومميتر يقيس المقاومة الكهربية.",
+          tags: ["وحدات"]
+        }
+      ]
+    },
+    {
+      id: "sci-space",
+      group: "العلوم",
+      icon: "✺",
+      title: "الفضاء والفلك",
+      subtitle: "الكواكب، الأقمار، المركبات الفضائية",
+      weekRange: [12, 12],
+      cards: [
+        {
+          title: "الكواكب وخصائصها",
+          priority: "high",
+          week: 12,
+          body: "الأسرع دورانًا حول محوره: المشتري. الأقل كثافة: زحل يليه أورانوس. الأكثر حرارة: الزهرة. أطول صيف (21 سنة أرضية): على أورانوس.",
+          tags: ["كواكب"]
+        },
+        {
+          title: "أقمار المشتري وزحل",
+          priority: "high",
+          week: 12,
+          body: "أقمار المشتري: كاليستو، هيماليا، آيو (الأعلى كثافة)، جانيميد، ليدا. أقمار زحل: ميثوني، تيتان (ثاني أكبر قمر في المجموعة الشمسية)، ديون، باندورا، إجايون، ميماس.",
+          tags: ["أقمار"]
+        },
+        {
+          title: "أقمار أورانوس ونبتون",
+          priority: "mid",
+          week: 12,
+          body: "أقمار أورانوس: أوبيرون، ميراندا، فرديناند، أومبريل، كريسيدا. أقمار نبتون: ديسبينا، نيريد، لاريسا، نيات، وترايتون (أكبر أقماره).",
+          tags: ["أقمار"]
+        },
+        {
+          title: "المركبات الفضائية والمهمات",
+          priority: "mid",
+          week: 12,
+          body: "Voyager 1 أول مركبة تخرج خارج المجموعة الشمسية. فينيكس لدراسة المريخ. مارينر لاكتشاف الزهرة. نيو هورايزونز أول مسبار يصل لكويكب بلوتو.",
+          tags: ["مركبات فضائية"]
+        }
+      ]
+    },
+    {
+      id: "sci-nobel",
+      group: "العلوم",
+      icon: "🎖",
+      title: "جوائز نوبل العلمية والمكتشفون",
+      subtitle: "الفائزون المتكررون، جنسيات العلماء",
+      weekRange: [12, 12],
+      cards: [
+        {
+          title: "جوائز نوبل العلمية البارزة",
+          priority: "high",
+          week: 12,
+          body: "فريدريك سانجر الوحيد الحاصل على نوبل الكيمياء مرتين. لينوس باولنج فاز بها مرتين بشكل غير مشترك (كيمياء وسلام). ماري كوري أول امرأة تفوز بها في الفيزياء ثم الكيمياء. مايكل سميث في الكيمياء. توماس مورجان وروبرت كوخ في الطب.",
+          tags: ["نوبل"]
+        },
+        {
+          title: "جنسيات العلماء البارزين",
+          priority: "low",
+          week: 12,
+          body: "ريتشارد إرنست سويسري. يوهان أوجست فرايم ألماني. إيفانجيلستا تورشيللي إيطالي. هندريك لورنتس هولندي. مخترع الغواصة كورنيليس دريبل هولندي أيضًا.",
+          tags: ["جنسيات"]
+        }
+      ]
+    },
+
+    /* ===================== المعلومات العامة ===================== */
+    {
+      id: "gk-currencies-capitals",
+      group: "المعلومات العامة",
+      icon: "¤",
+      title: "العملات وعواصم الدول",
+      subtitle: "العملات الرسمية والعواصم غير المألوفة",
+      weekRange: [3, 4],
+      cards: [
+        {
+          title: "العملات الرسمية حسب الدولة",
+          priority: "high",
+          week: 3,
+          body: "الفرنك: رواندا، سويسرا، السنغال، بوروندي، الجابون. الدولار: بورتوريكو، ليبيريا، جامايكا، بروناي، زيمبابوي. الدينار: تونس، العراق، الأردن، صربيا، مقدونيا الشمالية. اليورو: إستونيا، فنلندا، ليتوانيا، سان مارينو. وأيضًا: الليرة (تركيا)، الراند (جنوب إفريقيا)، الروبية (الهند، إندونيسيا، نيبال)، الميتكال (موزمبيق)، الكييب (لاوس)، التاكا (بنجلاديش)، النغولتروم (بوتان)، الغواراني (باراغواي).",
+          tags: ["عملات"]
+        },
+        {
+          title: "عواصم غير مألوفة",
+          priority: "mid",
+          week: 4,
+          body: "بلموبان (بليز)، كاتماندو (نيبال)، فريتاون (سيراليون)، مقديشو (الصومال)، لواندا (أنجولا)، بوجومبورا (بوروندي)، هافانا (كوبا)، براغ (التشيك)، فيينا (النمسا).",
+          tags: ["عواصم"]
+        }
+      ]
+    },
+    {
+      id: "gk-government-languages",
+      group: "المعلومات العامة",
+      icon: "⚖",
+      title: "أنظمة الحكم واللغات الرسمية",
+      subtitle: "جمهوري، ملكي، إمبراطوري، بابوي",
+      weekRange: [4, 4],
+      cards: [
+        {
+          title: "أنظمة الحكم حول العالم",
+          priority: "mid",
+          week: 4,
+          body: "جمهوري: المجر، سنغافورة، السنغال، بيرو، قبرص، بولندا، السلفادور، باراغواي، نيكاراغوا، نيبال، كوستاريكا. ملكي: هولندا، بلجيكا، كمبوديا، أستراليا، جامايكا، بليز، إي سواتيني، نيوزيلندا. إمبراطوري: اليابان. بابوي: الفاتيكان.",
+          tags: ["أنظمة حكم"]
+        },
+        {
+          title: "اللغات الرسمية حسب الدولة",
+          priority: "mid",
+          week: 4,
+          body: "الإسبانية: فنزويلا، السلفادور، هندوراس، كولومبيا. الفرنسية: النيجر، جيبوتي، مالي، كوت ديفوار. البرتغالية: البرازيل، موزمبيق. الإنجليزية: نيجيريا، جامايكا، بليز، زامبيا. وأيضًا الديفهي (المالديف)، الأوردية (باكستان)، الألبانية (ألبانيا).",
+          tags: ["لغات"]
+        }
+      ]
+    },
+    {
+      id: "gk-flags",
+      group: "المعلومات العامة",
+      icon: "⚑",
+      title: "أعلام الدول والرموز الوطنية",
+      subtitle: "الألوان، النجوم، الرموز على الأعلام والشعارات",
+      weekRange: [9, 9],
+      cards: [
+        {
+          title: "عدد الألوان في الأعلام",
+          priority: "mid",
+          week: 9,
+          body: "4 ألوان: سوريا، إريتريا، جامبيا، موريشيوس. 3 ألوان: كوبا، جامايكا، المجر، قبرص. لونان فقط: بولندا، البحرين.",
+          tags: ["ألوان أعلام"]
+        },
+        {
+          title: "ألوان النجوم والأهلة على الأعلام",
+          priority: "low",
+          week: 9,
+          body: "بيضاء: ميانمار، توجو. صفراء: الكاميرون، سورينام، بوركينا فاسو. حمراء: كوريا الشمالية.",
+          tags: ["نجوم", "أهلة"]
+        },
+        {
+          title: "الرموز على الأعلام والشعارات",
+          priority: "mid",
+          week: 9,
+          body: "الأسد: سريلانكا. غصن الزيتون: الأمم المتحدة. التنين: بوتان. النسر والثعبان: المكسيك. الفيل: عملة 20 راند بجنوب إفريقيا.",
+          tags: ["رموز"]
+        },
+        {
+          title: "عدد النجوم على الأعلام",
+          priority: "low",
+          week: 9,
+          body: "هندوراس وسنغافورة: 5 نجوم. بنما: نجمتان. الرأس الأخضر ودومينيكا: 10 نجوم.",
+          tags: ["عدد نجوم"]
+        }
+      ]
+    },
+    {
+      id: "gk-organizations",
+      group: "المعلومات العامة",
+      icon: "🏛",
+      title: "المنظمات والمؤسسات الدولية",
+      subtitle: "المقرات، التأسيس، القادة",
+      weekRange: [9, 10],
+      cards: [
+        {
+          title: "المقرات الرئيسية للمنظمات الدولية",
+          priority: "high",
+          week: 9,
+          body: "الناتو: بروكسل. الفاو: روما. الأوبك: فيينا. منظمة العفو الدولية: لندن. الصحة العالمية، اللاجئين، العمل الدولية: جنيف. محكمة العدل الدولية: لاهاي. أليكسو: تونس.",
+          tags: ["مقرات"]
+        },
+        {
+          title: "تأسيس المنظمات وقادتها",
+          priority: "mid",
+          week: 10,
+          body: "بيتر بينينسون أسس منظمة العفو الدولية عام 1961. أمادو مهتار إمبو أول إفريقي يدير اليونسكو. محمد بجاوي أول عربي يترأس محكمة العدل الدولية.",
+          tags: ["تأسيس", "قادة"]
+        }
+      ]
+    },
+    {
+      id: "gk-media",
+      group: "المعلومات العامة",
+      icon: "📰",
+      title: "الصحافة والإعلام والمجلات",
+      subtitle: "الصحف العالمية، وكالات الأنباء، رواد الصحافة",
+      weekRange: [10, 10],
+      cards: [
+        {
+          title: "الصحف العالمية والعربية",
+          priority: "mid",
+          week: 10,
+          body: "بيلد (ألمانيا)، ذا أوبزرفر (بريطانيا)، إطلاعات (إيران)، فينر تسايتونج (النمسا، أقدم صحيفة يومية مستمرة)، المبشر (الجزائر). مجلة العربي (الكويت)، الكتب وجهات نظر (مصر).",
+          tags: ["صحف"]
+        },
+        {
+          title: "وكالات الأنباء",
+          priority: "mid",
+          week: 10,
+          body: "وفا (فلسطين)، شينخوا (الصين)، برناما (ماليزيا)، تي تي (السويد)، أنتارا (إندونيسيا).",
+          tags: ["وكالات أنباء"]
+        },
+        {
+          title: "رواد الصحافة والإذاعة العرب",
+          priority: "mid",
+          week: 10,
+          body: "محمد التابعي مؤسس مجلة آخر ساعة. أمينة السعيد أول رئيسة تحرير لمجلة نسائية (حواء). جميلة حافظ أصدرت أول مجلة نسائية بمصر (الريحانة). صفية المهندس أول امرأة تترأس الإذاعة المصرية. أحمد كمال سرور أول من قرأ نشرة الأخبار بالعربية في إذاعة عالمية (BBC).",
+          tags: ["رواد"]
+        }
+      ]
+    },
+    {
+      id: "gk-records",
+      group: "المعلومات العامة",
+      icon: "🥇",
+      title: "الأوائل وأرقام جينيس القياسية",
+      subtitle: "أشخاص، معالم، أرقام نادرة عالمية وعربية",
+      weekRange: [10, 11],
+      cards: [
+        {
+          title: "أرقام قياسية متعلقة بالأشخاص",
+          priority: "mid",
+          week: 10,
+          body: "أطول رجل في العالم: التركي سلطان كوزن. أقصر إنسان: النيبالي شاندرا دانغي. أول امرأة تقود طائرة بالخليج: السعودية هنادي هندي. أول امرأة تقود طائرة بشمال إفريقيا: المغربية ثريا الشاوي.",
+          tags: ["أشخاص"]
+        },
+        {
+          title: "أرقام قياسية متعلقة بالمعالم",
+          priority: "mid",
+          week: 11,
+          body: "أعلى مطعم بالعالم: برج خليفة (الإمارات). أكبر علم يرفرف بالعالم: مصر. أصغر دولة غير معترف بها: سيلاند. أكبر جرس معلق: موسكو. أول محطة إذاعية تجارية: KDKA بأمريكا. أطول سلم كهربائي متحرك: الصين.",
+          tags: ["معالم"]
+        },
+        {
+          title: "أرقام قياسية سياسية",
+          priority: "low",
+          week: 11,
+          body: "أطول فترة تقاعد لرئيس أمريكي: هربرت هوفر. أصغر دولة حبيسة بإفريقيا: إي سواتيني.",
+          tags: ["سياسة"]
+        }
+      ]
+    },
+    {
+      id: "gk-nobel-peace",
+      group: "المعلومات العامة",
+      icon: "🕊",
+      title: "نوبل للسلام وجوائز متنوعة",
+      subtitle: "الفائزون الأوائل والاستثناءات",
+      weekRange: [11, 11],
+      cards: [
+        {
+          title: "نوبل للسلام: أوائل واستثناءات",
+          priority: "mid",
+          week: 11,
+          body: "أول امرأة تحصل على نوبل للسلام (1905): بيرثا فون سوتنر. أول إفريقي يحصل عليها: ألبرت جون لوتولي (جنوب إفريقيا، 1960). برنامج الأغذية العالمي حصل عليها عام 2020. أول عالم اسكندنافي يحصل على نوبل الاقتصاد: النرويجي رجنر فريش.",
+          tags: ["نوبل للسلام"]
+        }
+      ]
+    }
+  ]
+};
+
+/* ============================================================
+   أرشيف العباقرة — منطق التطبيق
+   ============================================================ */
+
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "aabqaria-archive-progress-v1";
+  const TOTAL_WEEKS = 12;
+
+  let state = {
+    sealed: {},      // cardKey -> true
+    activeWeek: null // null = عرض الكل
+  };
+
+  /* ---------- تحميل/حفظ الحالة ---------- */
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state.sealed = parsed.sealed || {};
+        }
+      }
+    } catch (e) {
+      console.warn("تعذّر تحميل التقدم المحفوظ", e);
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ sealed: state.sealed }));
+    } catch (e) {
+      console.warn("تعذّر حفظ التقدم", e);
+    }
+  }
+
+  function cardKey(domainId, cardIdx) {
+    return domainId + "::" + cardIdx;
+  }
+
+  /* ---------- أرقام عربية للنسبة ---------- */
+  function toArabicPercent(n) {
+    const arabicDigits = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+    return String(n).replace(/[0-9]/g, d => arabicDigits[d]) + "٪";
+  }
+
+  const priorityLabel = { high: "أولوية قصوى", mid: "أولوية متوسطة", low: "تكميلية" };
+
+  /* ---------- حساب الإحصائيات ---------- */
+  function computeStats() {
+    let total = 0, done = 0;
+    ARCHIVE_DATA.domains.forEach(domain => {
+      domain.cards.forEach((card, idx) => {
+        total++;
+        if (state.sealed[cardKey(domain.id, idx)]) done++;
+      });
+    });
+    return { total, done, percent: total ? Math.round((done / total) * 100) : 0 };
+  }
+
+  function computeDomainStats(domain) {
+    let total = domain.cards.length, done = 0;
+    domain.cards.forEach((card, idx) => {
+      if (state.sealed[cardKey(domain.id, idx)]) done++;
+    });
+    return { total, done };
+  }
+
+  /* ---------- تحديث شريط الإحصاءات العلوي ---------- */
+  function renderHeaderStats() {
+    const { total, done, percent } = computeStats();
+    document.getElementById("statDone").textContent = done;
+    document.getElementById("statTotal").textContent = total;
+    document.getElementById("statPercent").textContent = toArabicPercent(percent);
+  }
+
+  /* ---------- شريط الأسابيع ---------- */
+  function weekHasDomain(week) {
+    return ARCHIVE_DATA.domains.some(d => week >= d.weekRange[0] && week <= d.weekRange[1]);
+  }
+
+  function renderWeekRail() {
+    const rail = document.getElementById("weekRail");
+    rail.innerHTML = "";
+    for (let w = 1; w <= TOTAL_WEEKS; w++) {
+      const cell = document.createElement("button");
+      cell.className = "week-cell";
+      cell.type = "button";
+      cell.setAttribute("aria-pressed", "false");
+      if (state.activeWeek === w) cell.classList.add("is-active");
+
+      const span = document.createElement("span");
+      span.textContent = "أسبوع " + w;
+      cell.appendChild(span);
+
+      cell.title = "أسبوع " + w;
+      cell.addEventListener("click", () => {
+        state.activeWeek = (state.activeWeek === w) ? null : w;
+        renderAll();
+        document.getElementById("domainsContainer").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      rail.appendChild(cell);
+    }
+  }
+
+  /* ---------- الدرج الجانبي ---------- */
+  function renderDrawerRail(visibleDomains) {
+    const rail = document.getElementById("drawerRail");
+    // احتفظ بالعنوان الثابت
+    rail.innerHTML = '<div class="drawer-rail__title">الأدراج</div>';
+
+    const groups = {};
+    visibleDomains.forEach(d => {
+      groups[d.group] = groups[d.group] || [];
+      groups[d.group].push(d);
+    });
+
+    Object.keys(groups).forEach(groupName => {
+      const groupEl = document.createElement("div");
+      groupEl.className = "drawer-group";
+
+      const label = document.createElement("div");
+      label.className = "drawer-group__label";
+      label.textContent = groupName;
+      groupEl.appendChild(label);
+
+      groups[groupName].forEach(domain => {
+        const { total, done } = computeDomainStats(domain);
+        const btn = document.createElement("button");
+        btn.className = "drawer-item" + (done === total ? " is-complete" : "");
+        btn.type = "button";
+
+        const icon = document.createElement("span");
+        icon.className = "drawer-item__icon";
+        icon.textContent = domain.icon;
+        btn.appendChild(icon);
+
+        const text = document.createElement("span");
+        text.textContent = domain.title;
+        btn.appendChild(text);
+
+        const progress = document.createElement("span");
+        progress.className = "drawer-item__progress";
+        progress.textContent = done + "/" + total;
+        btn.appendChild(progress);
+
+        btn.addEventListener("click", () => {
+          const target = document.getElementById("domain-" + domain.id);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        groupEl.appendChild(btn);
+      });
+
+      rail.appendChild(groupEl);
+    });
+  }
+
+  /* ---------- بطاقة فهرسة واحدة ---------- */
+  function createIndexCard(domain, card, idx) {
+    const key = cardKey(domain.id, idx);
+    const isSealed = !!state.sealed[key];
+
+    const el = document.createElement("article");
+    el.className = "index-card" + (isSealed ? " is-done" : "");
+    el.tabIndex = 0;
+    el.setAttribute("role", "button");
+    el.setAttribute("aria-label", "فتح تفاصيل: " + card.title);
+
+    const top = document.createElement("div");
+    top.className = "index-card__top";
+
+    const badge = document.createElement("span");
+    badge.className = "index-card__priority priority-badge--" + card.priority;
+    badge.textContent = priorityLabel[card.priority];
+    top.appendChild(badge);
+
+    const weekTag = document.createElement("span");
+    weekTag.className = "index-card__week";
+    weekTag.textContent = "أسبوع " + card.week;
+    top.appendChild(weekTag);
+
+    el.appendChild(top);
+
+    const title = document.createElement("h3");
+    title.className = "index-card__title";
+    title.textContent = card.title;
+    el.appendChild(title);
+
+    const excerpt = document.createElement("p");
+    excerpt.className = "index-card__excerpt";
+    excerpt.textContent = card.body;
+    el.appendChild(excerpt);
+
+    const footer = document.createElement("div");
+    footer.className = "index-card__footer";
+
+    const tagsWrap = document.createElement("div");
+    tagsWrap.className = "index-card__tags";
+    (card.tags || []).slice(0, 3).forEach(t => {
+      const tagEl = document.createElement("span");
+      tagEl.className = "index-card__tag";
+      tagEl.textContent = t;
+      tagsWrap.appendChild(tagEl);
+    });
+    footer.appendChild(tagsWrap);
+
+    const sealBtn = document.createElement("button");
+    sealBtn.className = "seal-toggle" + (isSealed ? " is-sealed" : "");
+    sealBtn.type = "button";
+    sealBtn.title = isSealed ? "إلغاء الختم" : "ختم كمُنجز";
+    sealBtn.setAttribute("aria-pressed", String(isSealed));
+    sealBtn.textContent = isSealed ? "✓" : "○";
+    sealBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleSeal(domain.id, idx);
+    });
+    footer.appendChild(sealBtn);
+
+    el.appendChild(footer);
+
+    el.addEventListener("click", () => openModal(domain, card, idx));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openModal(domain, card, idx);
+      }
+    });
+
+    return el;
+  }
+
+  /* ---------- كتلة درج/مجال كامل ---------- */
+  function createDomainBlock(domain, filteredCards) {
+    const block = document.createElement("section");
+    block.className = "domain-block";
+    block.id = "domain-" + domain.id;
+
+    const header = document.createElement("div");
+    header.className = "domain-block__header";
+
+    const icon = document.createElement("span");
+    icon.className = "domain-block__icon";
+    icon.textContent = domain.icon;
+    header.appendChild(icon);
+
+    const titleWrap = document.createElement("div");
+    titleWrap.className = "domain-block__title-wrap";
+
+    const title = document.createElement("h2");
+    title.className = "domain-block__title";
+    title.textContent = domain.title;
+    titleWrap.appendChild(title);
+
+    const subtitle = document.createElement("p");
+    subtitle.className = "domain-block__subtitle";
+    subtitle.textContent = domain.subtitle;
+    titleWrap.appendChild(subtitle);
+
+    header.appendChild(titleWrap);
+
+    const { total, done } = computeDomainStats(domain);
+    const meta = document.createElement("div");
+    meta.className = "domain-block__meta";
+    meta.textContent = done + " / " + total;
+    header.appendChild(meta);
+
+    block.appendChild(header);
+
+    const track = document.createElement("div");
+    track.className = "domain-progress-track";
+    const fill = document.createElement("div");
+    fill.className = "domain-progress-fill";
+    fill.style.width = (total ? (done / total) * 100 : 0) + "%";
+    track.appendChild(fill);
+    block.appendChild(track);
+
+    const grid = document.createElement("div");
+    grid.className = "card-grid";
+    filteredCards.forEach(({ card, idx }) => {
+      grid.appendChild(createIndexCard(domain, card, idx));
+    });
+    block.appendChild(grid);
+
+    return block;
+  }
+
+  /* ---------- ختم/إلغاء ختم بطاقة ---------- */
+  function toggleSeal(domainId, idx) {
+    const key = cardKey(domainId, idx);
+    if (state.sealed[key]) {
+      delete state.sealed[key];
+    } else {
+      state.sealed[key] = true;
+    }
+    saveState();
+    renderAll();
+  }
+
+  /* ---------- النافذة المنبثقة ---------- */
+  let currentModalEsc = null;
+
+  function openModal(domain, card, idx) {
+    closeModal();
+    const key = cardKey(domain.id, idx);
+    const isSealed = !!state.sealed[key];
+
+    const overlay = document.createElement("div");
+    overlay.className = "modal-overlay";
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) closeModal(); });
+
+    const modal = document.createElement("div");
+    modal.className = "modal-card";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+
+    const closeBtn = document.createElement("button");
+    closeBtn.className = "modal-close";
+    closeBtn.type = "button";
+    closeBtn.setAttribute("aria-label", "إغلاق");
+    closeBtn.textContent = "✕";
+    closeBtn.addEventListener("click", closeModal);
+    modal.appendChild(closeBtn);
+
+    const priorityRow = document.createElement("div");
+    priorityRow.className = "modal-card__priority-row";
+
+    const badge = document.createElement("span");
+    badge.className = "index-card__priority priority-badge--" + card.priority;
+    badge.textContent = priorityLabel[card.priority] + " · " + domain.title;
+    priorityRow.appendChild(badge);
+
+    const weekTag = document.createElement("span");
+    weekTag.className = "index-card__week";
+    weekTag.textContent = "أسبوع " + card.week;
+    priorityRow.appendChild(weekTag);
+
+    modal.appendChild(priorityRow);
+
+    const title = document.createElement("h3");
+    title.className = "modal-card__title";
+    title.textContent = card.title;
+    modal.appendChild(title);
+
+    const body = document.createElement("p");
+    body.className = "modal-card__body";
+    body.textContent = card.body;
+    modal.appendChild(body);
+
+    const tagsWrap = document.createElement("div");
+    tagsWrap.className = "modal-card__tags";
+    (card.tags || []).forEach(t => {
+      const tagEl = document.createElement("span");
+      tagEl.className = "index-card__tag";
+      tagEl.textContent = t;
+      tagsWrap.appendChild(tagEl);
+    });
+    modal.appendChild(tagsWrap);
+
+    const footer = document.createElement("div");
+    footer.className = "modal-card__footer";
+
+    const sealBtn = document.createElement("button");
+    sealBtn.className = "modal-seal-btn" + (isSealed ? " is-sealed" : "");
+    sealBtn.type = "button";
+    sealBtn.innerHTML = "";
+    const sealIcon = document.createElement("span");
+    sealIcon.textContent = isSealed ? "✓" : "○";
+    sealBtn.appendChild(sealIcon);
+    const sealText = document.createTextNode(isSealed ? " مختومة كمُنجزة" : " اختم كمُنجزة");
+    sealBtn.appendChild(sealText);
+    sealBtn.addEventListener("click", () => {
+      toggleSeal(domain.id, idx);
+      closeModal();
+    });
+    footer.appendChild(sealBtn);
+
+    modal.appendChild(footer);
+    overlay.appendChild(modal);
+    document.body.appendChild(overlay);
+
+    currentModalEsc = function (e) {
+      if (e.key === "Escape") closeModal();
+    };
+    document.addEventListener("keydown", currentModalEsc);
+    closeBtn.focus();
+  }
+
+  function closeModal() {
+    const existing = document.querySelector(".modal-overlay");
+    if (existing) existing.remove();
+    if (currentModalEsc) {
+      document.removeEventListener("keydown", currentModalEsc);
+      currentModalEsc = null;
+    }
+  }
+
+  /* ---------- الرسم الكامل ---------- */
+  function renderAll() {
+    renderHeaderStats();
+    renderWeekRailActiveState();
+
+    const container = document.getElementById("domainsContainer");
+    container.innerHTML = "";
+
+    const visibleDomains = [];
+
+    ARCHIVE_DATA.domains.forEach(domain => {
+      let filteredCards;
+      if (state.activeWeek === null) {
+        filteredCards = domain.cards.map((card, idx) => ({ card, idx }));
+      } else {
+        filteredCards = domain.cards
+          .map((card, idx) => ({ card, idx }))
+          .filter(({ card }) => card.week === state.activeWeek);
+      }
+
+      if (filteredCards.length > 0) {
+        visibleDomains.push(domain);
+        container.appendChild(createDomainBlock(domain, filteredCards));
+      }
+    });
+
+    if (visibleDomains.length === 0) {
+      const empty = document.createElement("div");
+      empty.style.padding = "40px";
+      empty.style.textAlign = "center";
+      empty.style.color = "var(--moss-light)";
+      empty.textContent = "لا توجد ملفات مجدولة لهذا الأسبوع بعد — جرّب أسبوعًا آخر.";
+      container.appendChild(empty);
+    }
+
+    // الدرج الجانبي يعرض كل المجالات دائمًا (للتنقل)، لكن نُبرز ما هو مرئي حاليًا
+    renderDrawerRail(ARCHIVE_DATA.domains);
+    highlightActiveDrawerItems(visibleDomains);
+  }
+
+  function renderWeekRailActiveState() {
+    const cells = document.querySelectorAll(".week-cell");
+    cells.forEach((cell, i) => {
+      const w = i + 1;
+      cell.classList.toggle("is-active", state.activeWeek === w);
+      cell.setAttribute("aria-pressed", String(state.activeWeek === w));
+    });
+  }
+
+  function highlightActiveDrawerItems(visibleDomains) {
+    const visibleIds = new Set(visibleDomains.map(d => d.id));
+    document.querySelectorAll(".drawer-item").forEach(item => {
+      // لا حاجة فعلية حاليًا، الإبراز يتم عبر is-complete فقط
+    });
+  }
+
+  /* ---------- تصدير / استيراد / تصفير ---------- */
+  function exportProgress() {
+    const blob = new Blob([JSON.stringify({ sealed: state.sealed, exportedAt: new Date().toISOString() }, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "تقدم-العباقرة.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function importProgress(file) {
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        if (parsed && typeof parsed.sealed === "object") {
+          state.sealed = parsed.sealed;
+          saveState();
+          renderAll();
+        } else {
+          alert("صيغة الملف غير صحيحة.");
+        }
+      } catch (err) {
+        alert("تعذّر قراءة الملف المستورد.");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function resetProgress() {
+    if (confirm("هل تريد بالتأكيد تصفير جميع الأختام؟ هذا الإجراء لا يمكن التراجع عنه.")) {
+      state.sealed = {};
+      saveState();
+      renderAll();
+    }
+  }
+
+  /* ---------- التهيئة ---------- */
+  function init() {
+    loadState();
+    renderWeekRail();
+    renderAll();
+
+    document.getElementById("exportBtn").addEventListener("click", exportProgress);
+    document.getElementById("resetBtn").addEventListener("click", resetProgress);
+    document.getElementById("importInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (file) importProgress(file);
+      e.target.value = "";
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
+</script>
+</body>
+</html>
